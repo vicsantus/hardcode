@@ -1,5 +1,13 @@
 // 1. PORTA DE ESTRATÉGIA (Open/Closed Principle)
 
+/**
+ * Job Dispatcher com Retry (Exponential Backoff + Jitter) usando Strategy Pattern (IRetryStrategy)
+ * e Injeção de Dependência (IQueue<Job<TPayload>>).
+ * Ele consome jobs de uma fila, executa um handler assíncrono e, em caso de erro,
+ * reagenda o job na fila após um atraso exponencial até atingir
+ * maxAttempts (onde entraria uma Dead Letter Queue).
+ */
+
 import { IQueue } from "./queue/circular";
 
 // Permite trocar a política de retry sem alterar o processador
